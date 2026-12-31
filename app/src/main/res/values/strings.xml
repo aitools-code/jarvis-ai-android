@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">JARVIS AI</string>
+    <string name="accessibility_service_description">Allows JARVIS AI to read screen context and perform hands-free automation tasks when requested by you.</string>
+</resources>

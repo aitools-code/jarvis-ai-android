@@ -18,9 +18,6 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Setup Gradle 8.8
         uses: gradle/actions/setup-gradle@v4
         with:
@@ -34,3 +31,11 @@ jobs:
         with:
           name: JarvisAI-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Publish APK Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk JarvisAI-debug.apk
+          gh release delete v1.0-apk -y || true
+          gh release create v1.0-apk JarvisAI-debug.apk --title "JarvisAI Debug APK" --notes "Automated Android Debug APK build"
